@@ -1,0 +1,149 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BASE */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #0b0f19;
+  color: #fff;
+  padding: 20px;
+}
+
+/* HEADER */
+header {
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* DASHBOARD */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+/* CARDS */
+.card {
+  background: linear-gradient(145deg, #111827, #1f2937);
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid #1f2937;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #d4af37;
+}
+
+.card h3 {
+  font-size: 14px;
+  color: #9ca3af;
+  margin-bottom: 10px;
+}
+
+.card p {
+  font-size: 26px;
+  font-weight: bold;
+  color: #d4af37;
+}
+
+/* GRÁFICO */
+.chart-section {
+  background: #111827;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid #1f2937;
+  margin-bottom: 20px;
+
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#leadsChart {
+  max-height: 300px;
+}
+
+/* FORM */
+.form-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+input, select {
+  flex: 1;
+  padding: 12px;
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  color: white;
+}
+
+/* BOTÃO */
+button {
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #d4af37, #facc15);
+  border: none;
+  border-radius: 10px;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+/* FILTRO */
+.filter {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+/* LISTA */
+.leads {
+  background: #111827;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid #1f2937;
+}
+
+.leads h2 {
+  margin-bottom: 15px;
+}
+
+li {
+  background: #1f2937;
+  padding: 15px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: 0.2s;
+}
+
+li:hover {
+  background: #273449;
+}
+
+/* RESPONSIVO */
+@media (max-width: 900px) {
+  .form-section {
+    flex-direction: column;
+  }
+
+  .filter {
+    flex-direction: column;
+  }
+}

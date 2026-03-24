@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>LeadFlow Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <section class="login-section" id="loginSection">
+    <h2>Login</h2>
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Senha">
+    <button onclick="login()">Entrar</button>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="dashboard" id="dashboardSection" style="display:none;">
+    <header>
+      <h1>LeadFlow Dashboard</h1>
+    </header>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Total</h3>
+        <p id="totalLeads">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Novos</h3>
+        <p id="newLeads">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Contato</h3>
+        <p id="contactLeads">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Fechados</h3>
+        <p id="convertedLeads">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Conversão</h3>
+        <p id="conversionRate">0%</p>
+      </div>
+
+      <div class="card">
+        <h3>Avanço</h3>
+        <p id="progressRate">0%</p>
+      </div>
+    </div>
+
+    <!-- GRÁFICO -->
+    <section class="chart-section">
+      <h2>Distribuição de Leads</h2>
+      <canvas id="leadsChart"></canvas>
+    </section>
+
+    <!-- FORM -->
+    <section class="form-section">
+      <h2>Novo Lead</h2>
+
+      <input type="text" id="name" placeholder="Nome">
+      <input type="email" id="email" placeholder="Email">
+
+      <select id="status">
+        <option value="Novo">Novo</option>
+        <option value="Contato">Contato</option>
+        <option value="Fechado">Fechado</option>
+      </select>
+
+      <button onclick="Controller.addLead()">Adicionar</button>
+    </section>
+
+    <!-- FILTRO -->
+    <section class="filter">
+      <input 
+        type="text" 
+        id="search" 
+        placeholder="Buscar..." 
+        onkeyup="UI.render()"
+      >
+
+      <select id="filterStatus" onchange="UI.render()">
+        <option value="Todos">Todos</option>
+        <option value="Novo">Novo</option>
+        <option value="Contato">Contato</option>
+        <option value="Fechado">Fechado</option>
+      </select>
+    </section>
+
+    <!-- LISTA -->
+    <section class="leads">
+      <h2>Leads</h2>
+      <ul id="leadList"></ul>
+    </section>
+  </section>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Seu script -->
+  <script src="script.js"></script>
+
+  <script>
+    async function login() {
+      const email = document.getElementById("loginEmail").value;
+      const password = document.getElementById("loginPassword").value;
+
+      if (!email || !password) return alert("Preencha todos os campos!");
+
+      await API.login(email, password);
+
+      if (token) {
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("dashboardSection").style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
